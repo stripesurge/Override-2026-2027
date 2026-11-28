@@ -5,7 +5,7 @@
 constexpr bool kUseTestCode = true;
 // constexpr bool kUseOpticalSensor = !kUseTestCode;
 
-void OverRideMainPrograming();
+// void OverRideMainPrograming();
 
 
 void initialize() {
@@ -16,7 +16,7 @@ void initialize() {
 	// }
 
 	if (kUseTestCode) {
-		OverRideMainPrograming();
+		// OverRideMainPrograming();
 	}// else {
 	// 	initialize_student();
 	// }
