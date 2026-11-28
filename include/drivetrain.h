@@ -4,11 +4,11 @@
 #include "api.h"
 
 namespace drive_train{
-    pros::Motor front_left_drive;
-    pros::Motor back_left_drive;
-    pros::Motor front_right_drive;
-    pros::Motor back_right_drive;
-    pros::IMU imu;
+    extern pros::Motor front_left_drive;
+    extern pros::Motor back_left_drive;
+    extern pros::Motor front_right_drive;
+    extern pros::Motor back_right_drive;
+    extern pros::IMU imu;
 
     void initialize();
     void brake();

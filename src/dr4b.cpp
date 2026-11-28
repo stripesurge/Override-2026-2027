@@ -1,12 +1,15 @@
-#include "libbest\dr4b.h"
+#include "dr4b.h"
 #include "api.h"
 
-pros::Motor left_dr4b(-6, pros::v5::MotorGears::red);
-pros::Motor right_dr4b(7, pros::v5::MotorGears::red);
+pros::Motor left_dr4b(7, pros::v5::MotorGears::red);
+pros::Motor right_dr4b(-6, pros::v5::MotorGears::red);
 
 void dr4b::brake() {
 	right_dr4b.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	left_dr4b.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
+	right_dr4b.brake();
+	left_dr4b.brake();
 }
 
 void dr4b::tare() {
@@ -17,7 +20,7 @@ void dr4b::tare() {
 void dr4b::go_to_height(double height){
     float angle = cal_lift_motor_angle(height);
 	right_dr4b.move_absolute(angle, 100);
-	left_dr4b.move_absolute(-angle, 100);
+	left_dr4b.move_absolute(angle, 100);
 }
 
 float dr4b::cal_lift_motor_angle(float height){

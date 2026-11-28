@@ -1,16 +1,14 @@
 #include <cmath>
 #include <cstdint>
 #include "main.h"
-#include "libbest\drivetrain.h"
-#include "libbest\dr4b.h"
+#include "drivetrain.h"
+#include "dr4b.h"
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 
 //Motors
 pros::Motor intake_1(16, pros::v5::MotorGears::green);
-pros::Motor intake_2(6, pros::v5::MotorGears::green);
-pros::Motor intake_3(13, pros::v5::MotorGears::green);
-pros::Motor intake_4(-14, pros::v5::MotorGears::green);
+pros::Motor intake_2(13, pros::v5::MotorGears::green);
 pros::Motor claw(21, pros::v5::MotorGears::green);
 
 //Pneumatics
@@ -21,22 +19,24 @@ pros::adi::Pneumatics flip('A', false); // To flip the cup and pin upright
 void disabled() {}
 
 void competition_initialize() {
+	toggle.retract();
 	dr4b::brake();
 }
 
 void autonomous() {
-	dr4b::brake();
-	// drive_train::imu.tare();
+	toggle.retract();
+	// dr4b::brake();
+	// // drive_train::imu.tare();
 
-    drive_train::movePID(-10, 0); 
-	drive_train::movePID(12, 0);
-	drive_train::movePID(-10, 0); 
-	drive_train::movePID(12, 0);
+    // drive_train::movePID(-10, 0); 
+	// drive_train::movePID(12, 0);
+	// drive_train::movePID(-10, 0); 
+	// drive_train::movePID(12, 0);
 
 
-	drive_train::movePID(-38, 0);
-	drive_train::movePID(0, -90);
-	drive_train::movePID(-39.5, -90);
+	// drive_train::movePID(-38, 0);
+	// drive_train::movePID(0, -90);
+	// drive_train::movePID(-39.5, -90);
 
 
     // Turn Right in place (Left moves positive ticks, Right moves negative ticks)
@@ -58,7 +58,7 @@ void opcontrol() {
 	float h = 0.0;
 	while (true) {
 		const int forward = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-		const int turn = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+		const int turn = -master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
 		const int left_power = forward + turn;
 		const int right_power = forward - turn;
@@ -67,22 +67,26 @@ void opcontrol() {
 		drive_train::rightMotors(right_power);
 
 		int intake_power = 0;
+		int claw_power = 0;
 		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
 			intake_power = -127;
+			claw_power = -127;
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
 			intake_power = 127;
+			claw_power = 127;
 		}
 
+		claw.move(claw_power);
 		intake_1.move(intake_power);
 		intake_2.move(intake_power);
-		intake_3.move(intake_power);
-		intake_4.move(intake_power);
 
 		int dr4b_power = 0;
 		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
 			dr4b::move(-127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
 			dr4b::move(127);
+		} else {
+			dr4b::brake();
 		}
 
 		/*Claw controls: 
@@ -95,14 +99,11 @@ void opcontrol() {
 			flip.toggle();
 		}
 
-		int claw_power = 0;
-		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)){
-			claw_power = 127;
-		} else {
-			claw_power = -127;
+		if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)){
+			toggle.toggle();
 		}
+		
 
-		claw.move(claw_power);
 
 		pros::delay(20);
 	}

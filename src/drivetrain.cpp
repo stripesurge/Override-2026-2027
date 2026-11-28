@@ -1,10 +1,10 @@
-#include "libbest\drivetrain.h"
+#include "drivetrain.h"
 #include "api.h"
 
-pros::Motor drive_train::front_left_drive(-11, pros::v5::MotorGears::blue);
-pros::Motor drive_train::back_left_drive(-12, pros::v5::MotorGears::blue);
-pros::Motor drive_train::front_right_drive(15, pros::v5::MotorGears::blue);
-pros::Motor drive_train::back_right_drive(13, pros::v5::MotorGears::blue);
+pros::Motor drive_train::front_left_drive(11, pros::v5::MotorGears::blue);
+pros::Motor drive_train::back_left_drive(12, pros::v5::MotorGears::blue);
+pros::Motor drive_train::front_right_drive(-15, pros::v5::MotorGears::blue);
+pros::Motor drive_train::back_right_drive(-13, pros::v5::MotorGears::blue);
 pros::Imu drive_train::imu(10);
 
 // Drive the left side motors
