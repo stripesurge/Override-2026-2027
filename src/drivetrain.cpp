@@ -4,20 +4,20 @@
 pros::Motor drive_train::front_left_drive(11, pros::v5::MotorGears::blue);
 pros::Motor drive_train::back_left_drive(12, pros::v5::MotorGears::blue);
 pros::Motor drive_train::front_right_drive(-15, pros::v5::MotorGears::blue);
-pros::Motor drive_train::back_right_drive(-13, pros::v5::MotorGears::blue);
+pros::Motor drive_train::back_right_drive(-14, pros::v5::MotorGears::blue);
 pros::Imu drive_train::imu(10);
 
 // Drive the left side motors
 // float speed some value between -1.0 to 1.0
 void drive_train::leftMotors(float speed){
-    front_left_drive.move(speed*127);
-    back_left_drive.move(speed*127);
+    front_left_drive.move((int)speed*127);
+    back_left_drive.move((int)speed*127);
 }
 
 
 void drive_train::rightMotors(float speed){
-    front_right_drive.move(speed*127);
-    back_right_drive.move(speed*127);
+    front_right_drive.move((int)speed*127);
+    back_right_drive.move((int)speed*127);
 }
 
 

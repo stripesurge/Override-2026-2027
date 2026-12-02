@@ -19,12 +19,12 @@ pros::adi::Pneumatics flip('A', false); // To flip the cup and pin upright
 void disabled() {}
 
 void competition_initialize() {
-	toggle.retract();
 	dr4b::brake();
 }
 
 void autonomous() {
-	toggle.retract();
+	toggle.toggle();
+
 	// dr4b::brake();
 	// // drive_train::imu.tare();
 
@@ -68,12 +68,15 @@ void opcontrol() {
 
 		int intake_power = 0;
 		int claw_power = 0;
-		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+
+
+		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) { // all input
 			intake_power = -127;
 			claw_power = -127;
-		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-			intake_power = 127;
+		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) { //claw only output
 			claw_power = 127;
+		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)) { // intake only output
+			intake_power = 127;
 		}
 
 		claw.move(claw_power);
@@ -89,13 +92,7 @@ void opcontrol() {
 			dr4b::brake();
 		}
 
-		/*Claw controls: 
-			B -> Open
-			A -> Invert colour on top
-			Y -> Flip claw upright/down
-			X -> Make claw go to bottom and pick up cup & pin
-		*/
-		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)){
+		if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
 			flip.toggle();
 		}
 
