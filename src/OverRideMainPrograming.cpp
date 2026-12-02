@@ -52,11 +52,33 @@ void autonomous() {
     // movePID(1000, 60); 
 }// you can rename this to something like "Calculate_lift_motor_angle"
 
+enum state{DEFAULT, INTAKING, DELIVERING};
+
+
 void opcontrol() {
 	dr4b::brake();
 	dr4b::tare();
 	float h = 0.0;
+	enum state current_state = DEFAULT;
+
 	while (true) {
+		switch(current_state){
+			case(DEFAULT):
+				if(master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) current_state=INTAKING;
+
+			break;
+
+
+			case(INTAKING):
+				claw.move(127);
+				if(!master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) current_state = DEFAULT;
+				break;
+
+			case(DELIVERING):
+			// claw_power = 127;
+			break;
+		}
+
 		const int forward = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
 		const int turn = -master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
@@ -66,13 +88,14 @@ void opcontrol() {
 		drive_train::leftMotors(left_power);
 		drive_train::rightMotors(right_power);
 
-		int intake_power = 0;
-		int claw_power = 0;
 
+
+		
 
 		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) { // all input
 			intake_power = -127;
 			claw_power = -127;
+			dr4b::go_to_height(0);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) { //claw only output
 			claw_power = 127;
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)) { // intake only output
