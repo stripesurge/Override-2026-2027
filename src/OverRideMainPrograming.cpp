@@ -8,7 +8,7 @@ pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 //Motors
 pros::Motor intake_1(16, pros::v5::MotorGears::green);
-pros::Motor intake_2(13, pros::v5::MotorGears::green);
+pros::Motor intake_2(-13, pros::v5::MotorGears::green);
 pros::Motor claw(21, pros::v5::MotorGears::green);
 
 //Pneumatics
